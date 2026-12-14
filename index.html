@@ -99,7 +99,7 @@ document.getElementById('ca').onclick=()=>ds().forEach(d=>d.open=false);
 function openHash(){const s=document.querySelector(location.hash&&location.hash.length>1?'section'+location.hash:'x');if(s){s.querySelector('details').open=true;setTimeout(()=>s.scrollIntoView(),0)}}
 addEventListener('hashchange',openHash);openHash();
 const links=[...document.querySelectorAll('#nav a')];
-const ob=new IntersectionObserver(es=>{es.forEach(x=>{if(x.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.hash==='#'+x.target.id));const a=links.find(a=>a.hash==='#'+x.target.id);a&&a.parentNode.scrollTo({left:a.offsetLeft-16,behavior:'smooth'})}})},{rootMargin:'-90px 0px -70% 0px'});
+const ob=new IntersectionObserver(es=>{es.forEach(x=>{if(x.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.hash==='#'+x.target.id));const a=links.find(a=>a.hash==='#'+x.target.id);if(a){const w=a.parentNode,d=a.getBoundingClientRect().left-w.getBoundingClientRect().left-16;w.scrollTo({left:w.scrollLeft+d,behavior:'smooth'})}}})},{rootMargin:'-90px 0px -70% 0px'});
 document.querySelectorAll('main section').forEach(s=>ob.observe(s));
 }</script>
 </body></html>
